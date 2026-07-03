@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cut &amp; Stitch: The High Schooler's Guide to Hand-Hemming Thrifted Tees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F3ECDD;
+    --cream-2:#EEE4CE;
+    --kraft:#DCC9A3;
+    --kraft-dark:#B79C74;
+    --ink:#2C2620;
+    --ink-soft:#5C5346;
+    --sage:#70805E;
+    --sage-dark:#4F5C3F;
+    --mustard:#D3A23B;
+    --rose:#C68A82;
+    --teal:#5C7C77;
+    --clay:#AD6B45;
+    --paper:#FBF8F1;
+    --radius:14px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .handwritten{ font-family:'Kalam',cursive; }
+  a{ color:var(--sage-dark); }
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- stitched divider ---------- */
+  .stitch-divider{
+    height:14px;
+    width:100%;
+    background-image: repeating-linear-gradient(
+      100deg,
+      var(--kraft-dark) 0px, var(--kraft-dark) 10px,
+      transparent 10px, transparent 20px
+    );
+    background-position:center;
+    background-size: 20px 3px;
+    background-repeat:repeat-x;
+    background-position-y: center;
+    opacity:0.75;
+    margin: 6px 0;
+  }
+  .stitch-divider.light{
+    background-image: repeating-linear-gradient(
+      100deg,
+      var(--paper) 0px, var(--paper) 10px,
+      transparent 10px, transparent 20px
+    );
+    opacity:0.5;
+  }
+
+  /* ---------- eyebrow ---------- */
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sage-dark);
+  }
+  .eyebrow::before{
+    content:"✂";
+    font-size:13px;
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    background:
+      radial-gradient(circle at 15% 20%, rgba(112,128,94,0.10), transparent 40%),
+      radial-gradient(circle at 85% 0%, rgba(211,162,59,0.14), transparent 45%),
+      var(--kraft);
+    border-bottom: 6px dashed var(--kraft-dark);
+    padding: 64px 0 46px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--paper);
+    border:1.5px solid var(--ink);
+    border-radius:100px;
+    padding:6px 16px 6px 12px;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:22px;
+    box-shadow:3px 3px 0 rgba(44,38,32,0.18);
+  }
+  .hero-tag .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--rose);
+    display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 5.4vw, 3.5rem);
+    font-weight:700;
+    color:var(--ink);
+    max-width:15ch;
+  }
+  .hero h1 .accent{ color:var(--sage-dark); }
+  .hero p.subtitle{
+    margin-top:18px;
+    font-size:clamp(1.05rem, 2vw, 1.25rem);
+    color:var(--ink-soft);
+    max-width:52ch;
+    font-weight:500;
+  }
+  .hero p.hero-audience{
+    margin-top:12px;
+    font-size:0.94rem;
+    color:var(--ink-soft);
+    max-width:54ch;
+    font-style:italic;
+  }
+  .hero-meta{
+    margin-top:30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .pill{
+    background:var(--paper);
+    border:1px solid rgba(44,38,32,0.15);
+    border-radius:100px;
+    padding:8px 16px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-top:24px;
+  }
+  section{ padding:56px 0; }
+  .section-head{ margin-bottom:28px; }
+  .section-head h2{
+    font-size:clamp(1.5rem,3.4vw,2.05rem);
+    margin-top:8px;
+    color:var(--ink);
+  }
+  .section-head p.lede{
+    margin-top:10px;
+    color:var(--ink-soft);
+    max-width:60ch;
+    font-size:1.02rem;
+  }
+
+  /* ================= JOURNEY ================= */
+  .timeline{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin: 30px 0 34px;
+    gap:6px;
+  }
+  .tl-day{
+    flex:1;
+    text-align:center;
+    position:relative;
+  }
+  .tl-day .stem{
+    height:3px;
+    background:var(--kraft-dark);
+    position:absolute;
+    top:16px;
+    left:50%;
+    width:100%;
+    z-index:0;
+  }
+  .tl-day:last-child .stem{ display:none; }
+  .tl-node{
+    width:34px;height:34px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2.5px solid var(--kraft-dark);
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;
+    margin:0 auto 8px;
+    position:relative;
+    z-index:1;
+  }
+  .tl-day.fail .tl-node{ border-color:var(--rose); background:#F6E4E1; }
+  .tl-day.win .tl-node{ border-color:var(--sage); background:#E7EBDF; }
+  .tl-label{ font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft); }
+  .tl-note{ font-size:11.5px; color:var(--ink-soft); margin-top:2px; }
+
+  .journey-text{ font-size:1.03rem; color:var(--ink); max-width:68ch; }
+  .journey-text b{ color:var(--sage-dark); }
+
+  .index-card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    margin-top:26px;
+    box-shadow:0 2px 0 rgba(44,38,32,0.06), 0 8px 18px rgba(44,38,32,0.06);
+    border-left:5px solid var(--mustard);
+    position:relative;
+  }
+  .index-card .quote-label{
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--mustard);
+    display:block;
+    margin-bottom:6px;
+  }
+  .index-card p{ margin:0; font-size:1.02rem; }
+  .index-card .src{
+    display:block;
+    margin-top:10px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+
+  /* ================= MATERIALS ================= */
+  .materials-layout{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:28px;
+    align-items:stretch;
+  }
+  .materials-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:12px;
+  }
+  .mat-chip{
+    background:var(--paper);
+    border:1.5px solid rgba(44,38,32,0.12);
+    border-radius:12px;
+    padding:14px 14px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-weight:600;
+    font-size:0.96rem;
+  }
+  .mat-chip .ic{
+    font-size:22px;
+    width:36px;height:36px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--cream-2);
+    border-radius:8px;
+    flex-shrink:0;
+  }
+
+  /* ================= UPLOAD PLACEHOLDER ================= */
+  .upload-box{
+    position:relative;
+    border-radius:var(--radius);
+    border:2.5px dashed var(--kraft-dark);
+    background:var(--cream-2);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    cursor:pointer;
+    overflow:hidden;
+    min-height:220px;
+    background-size:cover;
+    background-position:center;
+    transition:border-color .15s ease, background-color .15s ease;
+  }
+  .upload-box:hover{ border-color:var(--sage); }
+  .upload-box input[type=file]{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    cursor:pointer;
+  }
+  .upload-box .up-icon{ font-size:30px; margin-bottom:8px; }
+  .upload-box .up-text{
+    font-weight:700;
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    padding:0 16px;
+  }
+  .upload-box .up-sub{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    opacity:0.75;
+    margin-top:4px;
+  }
+  .upload-box.has-image .up-icon,
+  .upload-box.has-image .up-text,
+  .upload-box.has-image .up-sub{ display:none; }
+  .upload-box.has-image::after{
+    content:"Click to change photo";
+    position:absolute;
+    bottom:0; left:0; right:0;
+    background:rgba(44,38,32,0.72);
+    color:#fff;
+    font-size:12px;
+    font-weight:600;
+    padding:8px;
+    opacity:0;
+    transition:opacity .15s ease;
+  }
+  .upload-box.has-image:hover::after{ opacity:1; }
+  .materials-photo{ min-height:100%; }
+
+  /* ================= STEPS ================= */
+  .steps-wrap{ position:relative; }
+  .steps-wrap::before{
+    content:"";
+    position:absolute;
+    left:29px;
+    top:14px;
+    bottom:14px;
+    width:0;
+    border-left:3px dashed var(--kraft-dark);
+    z-index:0;
+  }
+  .step{
+    position:relative;
+    display:grid;
+    grid-template-columns: 60px 1fr;
+    gap:20px;
+    margin-bottom:34px;
+  }
+  .step-badge{
+    width:60px;height:60px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:1.5rem;
+    color:#fff;
+    z-index:1;
+    box-shadow:3px 3px 0 rgba(44,38,32,0.15);
+    border:2px solid var(--paper);
+  }
+  .step-card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:0 8px 20px rgba(44,38,32,0.06);
+  }
+  .step-card h3{
+    font-size:1.25rem;
+    margin-bottom:4px;
+  }
+  .step-card .step-eyebrow{
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:block;
+    margin-bottom:4px;
+  }
+  .step-body{
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap:20px;
+    margin-top:16px;
+    align-items:start;
+  }
+  .step-card p{ margin:10px 0 0; font-size:0.98rem; }
+  .callout{
+    margin-top:14px;
+    background:var(--cream-2);
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:0.9rem;
+    border-left:4px solid var(--sage);
+  }
+  .callout b{ color:var(--sage-dark); }
+  .callout.src{ border-left-color:var(--teal); }
+  .callout .tag-label{
+    display:block;
+    font-weight:700;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-bottom:4px;
+    color:var(--ink-soft);
+  }
+  .step-upload{ min-height:180px; }
+
+  /* ================= REFLECTION ================= */
+  details.reflection{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    box-shadow:0 8px 20px rgba(44,38,32,0.06);
+  }
+  details.reflection summary{
+    cursor:pointer;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:1.1rem;
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  details.reflection summary::-webkit-details-marker{ display:none; }
+  details.reflection summary::after{
+    content:"+";
+    font-size:1.4rem;
+    color:var(--sage-dark);
+    transition:transform .15s ease;
+  }
+  details.reflection[open] summary::after{ content:"–"; }
+  .reflection-body{ margin-top:18px; }
+  .reflection-body h4{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:0.98rem;
+    margin:20px 0 6px;
+    color:var(--sage-dark);
+  }
+  .reflection-body h4:first-child{ margin-top:0; }
+  .reflection-body p{ font-size:0.95rem; margin:4px 0; }
+  .reflection-body .label{ font-weight:700; color:var(--ink); }
+
+  /* ================= SOURCE BANK ================= */
+  .bank-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:16px;
+    margin-top:26px;
+  }
+  .bank-card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:18px 20px;
+    box-shadow:0 8px 20px rgba(44,38,32,0.06);
+  }
+  .bank-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .bank-card h4{ font-size:1rem; line-height:1.3; }
+  .bank-card .creator{
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin-top:2px;
+  }
+  .genre-tag{
+    flex-shrink:0;
+    font-size:10px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    padding:4px 9px;
+    border-radius:100px;
+    background:var(--cream-2);
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .genre-tag.model{ background:var(--sage); color:#fff; }
+  .bank-card p{ font-size:0.92rem; margin:10px 0 12px; }
+  .bank-link{
+    font-size:0.85rem;
+    font-weight:700;
+    color:var(--sage-dark);
+    text-decoration:none;
+  }
+  .bank-link:hover{ text-decoration:underline; }
+  .bank-note{
+    margin-top:18px;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+  }
+
+  /* ================= FOOTER ================= */
+  footer{
+    background:var(--ink);
+    color:var(--cream);
+    padding:48px 0 32px;
+  }
+  footer h2{ color:var(--cream); font-size:1.3rem; }
+  footer p.lede{ color:#C9BFAF; }
+  footer p.lede a{ color:var(--mustard); }
+  .footer-bottom{
+    margin-top:36px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,0.12);
+    font-size:12.5px;
+    color:#A99E8B;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 760px){
+    .materials-layout{ grid-template-columns:1fr; }
+    .materials-grid{ grid-template-columns:1fr 1fr; }
+    .step{ grid-template-columns:44px 1fr; gap:12px; }
+    .step-badge{ width:44px;height:44px;font-size:1.1rem; }
+    .steps-wrap::before{ left:21px; }
+    .step-body{ grid-template-columns:1fr; }
+    .step-upload{ order:-1; min-height:170px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .bank-grid{ grid-template-columns:1fr; }
+    .hero{ padding:48px 0 34px; }
+    section{ padding:42px 0; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="hero-tag"><span class="dot"></span> A ONE-WEEK THRIFT-FLIP PROJECT</span>
+      <h1>Cut &amp; Stitch: The High Schooler's <span class="accent">Guide to Hand-Hemming</span> Thrifted Tees</h1>
+      <p class="subtitle">No sewing machine? No budget? No problem. A step-by-step guide to shortening oversized t-shirts by hand.</p>
+      <p class="hero-audience">Written for other thrifters and high schoolers stuck with S/XS shirts that still hang past their hips. No machine, no tailoring budget, just a needle and some patience.</p>
+      <div class="hero-meta">
+        <span class="pill">🧵 No machine needed</span>
+        <span class="pill">⏱️ Learned in one week</span>
+        <span class="pill">📚 Built from 7 real sources</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= WELCOME / ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Start here</span>
+        <h2>What this guide actually is</h2>
+        <p class="lede">This is a guide to hand-hemming a t-shirt without a sewing machine, built from a week of me actually learning to do it. If you've got an oversized thrift find and a few basic supplies, you can follow the same five steps I used and end up with a hem that looks like it came from the store. <a href="#steps" style="color:var(--sage-dark); font-weight:700;">Jump straight to the steps &rarr;</a></p>
+      </div>
+
+      <div class="about-grid">
+        <div class="index-card" style="border-left-color:var(--sage);">
+          <span class="quote-label">Mission</span>
+          <p>A lot of sewing tutorials assume you already own a machine, or that you want to build something from scratch. This one doesn't. It's built around fixing the one thing that keeps most thrifted t-shirts from being wearable: the length. The goal is to make that fix approachable for anyone without a machine or a tailoring budget.</p>
+        </div>
+        <div class="index-card" style="border-left-color:var(--teal);">
+          <span class="quote-label">What you'll learn</span>
+          <p>This guide covers one technique start to finish: the hand catch stitch, used to hem a t-shirt so the fold lies flat and the fabric can still stretch. You'll go through five steps, from measuring the new length to tying off the final knot. Once you've got the stitch down, it carries over directly to hemming pants, shortening sleeves, or fixing hems on other stretchy fabric.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOURNEY ================= -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">My one-week journey</span>
+        <h2>From tangled thread to a retail-ready hem</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-day fail">
+          <div class="stem"></div>
+          <div class="tl-node">😩</div>
+          <div class="tl-label">Mon</div>
+          <div class="tl-note">tangled thread</div>
+        </div>
+        <div class="tl-day">
+          <div class="stem"></div>
+          <div class="tl-node">🔎</div>
+          <div class="tl-label">Tue</div>
+          <div class="tl-note">researched fixes</div>
+        </div>
+        <div class="tl-day">
+          <div class="stem"></div>
+          <div class="tl-node">🧵</div>
+          <div class="tl-label">Wed</div>
+          <div class="tl-note">practiced stitches</div>
+        </div>
+        <div class="tl-day">
+          <div class="stem"></div>
+          <div class="tl-node">📏</div>
+          <div class="tl-label">Thu</div>
+          <div class="tl-note">clean fold + iron</div>
+        </div>
+        <div class="tl-day win">
+          <div class="tl-node">🎉</div>
+          <div class="tl-label">Fri</div>
+          <div class="tl-note">flat, even hem</div>
+        </div>
+      </div>
+
+      <p class="journey-text">Ever since 8th grade I've cared a lot about how my clothes fit. A good outfit is basically a form of self-expression for me, and that's only gotten more true as I've gotten older. My problem is that almost every t-shirt I own runs long. Small, extra small, doesn't matter: the hem always lands somewhere past my hips, and it's not a height thing since I'm pretty average. I looked online for a way to shorten shirts without cutting them (I was too scared of ruining one), but nothing really stuck until I asked my mom. She's hand-hemmed two of my shirts before, but she's busy, so I decided to finally learn how to do it myself.</p>
+
+      <p class="journey-text" style="margin-top:14px;">I gave myself <b>one week</b>: an hour or two getting my materials together, a couple more hours getting the technique down, and whatever was left actually hemming a shirt. Made By April's video is what convinced me this was even doable without a machine in the first place, so that's where I started. Monday was still rough: my thread kept knotting into a tangled mess, and the first hem I finished came out lumpy and uneven. By <b>Friday</b>, it was flat, even, and actually looked like something I'd have bought already finished.</p>
+
+      <div class="index-card">
+        <span class="quote-label">What actually fixed the tangling</span>
+        <p>A thread on <a href="https://www.reddit.com/r/HandSew/comments/fqfixy/hand_sewing_getting_started/" target="_blank" rel="noopener">r/HandSew</a> is where I found out that beginner thread-tangling is basically universal, not a sign I was bad at this. Using <b>shorter pieces of thread</b> fixes most of it. I also worked through <a href="https://www.annwoodhandmade.com/hand-sewing-tips/" target="_blank" rel="noopener">Ann Wood Handmade's hand-sewing tips</a> to get better fabric and needle control, so the shirt material stopped stretching and puckering while I sewed.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="stitch-divider"></div></div>
+
+  <!-- ================= MATERIALS ================= -->
+  <section id="materials">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Before you start</span>
+        <h2>What you'll need</h2>
+        <p class="lede">You don't need anything fancy, just what's probably already in a junk drawer somewhere.</p>
+      </div>
+
+      <div class="materials-layout">
+        <div class="materials-grid">
+          <div class="mat-chip"><span class="ic">👕</span> Oversized t‑shirt</div>
+          <div class="mat-chip"><span class="ic">✂️</span> Fabric scissors</div>
+          <div class="mat-chip"><span class="ic">🪡</span> Hand-sewing needle</div>
+          <div class="mat-chip"><span class="ic">🧵</span> Matching thread</div>
+          <div class="mat-chip"><span class="ic">📌</span> Sewing pins</div>
+          <div class="mat-chip"><span class="ic">🔥</span> An iron</div>
+          <div class="mat-chip" style="grid-column:span 2;"><span class="ic">📏</span> Ruler or measuring tape</div>
+        </div>
+
+        <label class="upload-box materials-photo">
+          <input type="file" accept="image/*" data-target="mat-preview">
+          <span class="up-icon">📸</span>
+          <span class="up-text">[Upload Your Flat-Lay Photo Here]</span>
+          <span class="up-sub">Tools laid out on a table works great</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="stitch-divider"></div></div>
+
+  <!-- ================= STEPS ================= -->
+  <section id="steps">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The step-by-step guide</span>
+        <h2>Five stitches between you and a perfect hem</h2>
+        <p class="lede">Click any photo box below to drop in your own picture as you work through each step.</p>
+      </div>
+
+      <div class="steps-wrap">
+
+        <!-- STEP 1 -->
+        <div class="step">
+          <div class="step-badge" style="background:var(--sage);">1</div>
+          <div class="step-card">
+            <span class="step-eyebrow">Step 1</span>
+            <h3>Measure and Mark the New Length</h3>
+            <div class="step-body">
+              <div>
+                <p>Put the t-shirt on and look in the mirror. Fold the excess fabric underneath until the shirt sits exactly where you want it to. Mark this "final length" spot with a pin.</p>
+                <div class="callout src">
+                  <span class="tag-label">Pro tip from my learning journey</span>
+                  Don't just cut right at that pin! Account for the <b>hem allowance</b>: leave about 1 inch below your desired length line for the fold before you make your cut. This is straight from <a href="https://www.wikihow.com/wikiHowTo?search=hand+sew+a+hem" target="_blank" rel="noopener">wikiHow's hemming guide</a>, one of the two genre models this whole site is built on.
+                </div>
+              </div>
+              <label class="upload-box step-upload">
+                <input type="file" accept="image/*">
+                <span class="up-icon">📸</span>
+                <span class="up-text">[Upload Your Step 1 Photo Here]</span>
+                <span class="up-sub">Measuring &amp; marking</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step">
+          <div class="step-badge" style="background:var(--mustard);">2</div>
+          <div class="step-card">
+            <span class="step-eyebrow">Step 2</span>
+            <h3>The Double Fold and Iron</h3>
+            <div class="step-body">
+              <div>
+                <p>Take the shirt off, lay it flat, and trim away the excess bottom fabric based on your measurement. Fold the raw bottom edge up by 1/2 inch, then fold it up another 1/2 inch so the raw edge is completely hidden inside. Pin it down all the way around the shirt.</p>
+                <div class="callout src">
+                  <span class="tag-label">Why this matters</span>
+                  Ironing this fold flat before you sew is non-negotiable. T-shirt fabric loves to curl, and ironing anchors the folds so your hem doesn't end up crooked. It's a habit I picked up from <a href="http://yesterdaysthimble.com/tutorials/basic-hand-sewing/" target="_blank" rel="noopener">Yesterday's Thimble</a>, the other genre model I imitated for this site.
+                </div>
+              </div>
+              <label class="upload-box step-upload">
+                <input type="file" accept="image/*">
+                <span class="up-icon">📸</span>
+                <span class="up-text">[Upload Your Step 2 Photo Here]</span>
+                <span class="up-sub">Folding &amp; ironing</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step">
+          <div class="step-badge" style="background:var(--rose);">3</div>
+          <div class="step-card">
+            <span class="step-eyebrow">Step 3</span>
+            <h3>Thread the Needle and Tie the Perfect Knot</h3>
+            <div class="step-body">
+              <div>
+                <p>Cut a piece of thread about the length of your arm. Don't make it too long, or it will tangle. Thread it through the eye of your needle.</p>
+                <div class="callout src">
+                  <span class="tag-label">Source connection</span>
+                  To make sure the hem survives the washing machine, follow the anchoring method from <a href="http://yesterdaysthimble.com/tutorials/basic-hand-sewing/" target="_blank" rel="noopener">Yesterday's Thimble</a> and tie a secure <b>double-knot</b> at the end of the thread.
+                </div>
+              </div>
+              <label class="upload-box step-upload">
+                <input type="file" accept="image/*">
+                <span class="up-icon">📸</span>
+                <span class="up-text">[Upload Your Step 3 Photo Here]</span>
+                <span class="up-sub">Threading &amp; knotting</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step">
+          <div class="step-badge" style="background:var(--teal);">4</div>
+          <div class="step-card">
+            <span class="step-eyebrow">Step 4</span>
+            <h3>Execute the Catch Stitch (The Hem Stitch)</h3>
+            <div class="step-body">
+              <div>
+                <p>To keep the hem stretchy and flat, use a loose blind or catch stitch. Insert your needle from the inside of the fold to hide your knot. Take a tiny, microscopic sip of fabric from the front layer of the t-shirt, then push the needle back through the folded hem edge.</p>
+                <div class="callout">
+                  <span class="tag-label">Visual reference</span>
+                  If you struggle with the hand movements, check out the up-close mechanics in <a href="https://www.youtube.com/watch?v=TsxJz2J0-Vk" target="_blank" rel="noopener">Burnley and Trowbridge's hem stitch video</a> or the quick, modern demo on <a href="https://www.tiktok.com/@shhan_j/video/7337436240637201695" target="_blank" rel="noopener">TikTok by @shhan_j</a>. Keep your tension <b>loose</b> so the t-shirt can still stretch when you put it on!
+                </div>
+              </div>
+              <label class="upload-box step-upload">
+                <input type="file" accept="image/*">
+                <span class="up-icon">📸</span>
+                <span class="up-text">[Upload Your Step 4 Photo Here]</span>
+                <span class="up-sub">The needle technique</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="step">
+          <div class="step-badge" style="background:var(--clay);">5</div>
+          <div class="step-card">
+            <span class="step-eyebrow">Step 5</span>
+            <h3>Tie Off and Rock Your New Tee!</h3>
+            <div class="step-body">
+              <div>
+                <p>Once you've stitched all the way around the shirt, create a secure <b>loop knot</b> on the inside fold to tie it off, and snip the excess thread. Give it one final iron, and your custom-shortened thrift tee is ready to wear!</p>
+                <div class="callout">
+                  <span class="tag-label">You did it</span>
+                  Compare your finished hem to your Step 1 photo, or to <a href="https://www.youtube.com/watch?v=6F2EdvUL8Qo" target="_blank" rel="noopener">Made By April's video</a>, the one that convinced me this was possible in the first place. That's the whole transformation, start to finish.
+                </div>
+              </div>
+              <label class="upload-box step-upload">
+                <input type="file" accept="image/*">
+                <span class="up-icon">📸</span>
+                <span class="up-text">[Upload Your Step 5 Photo Here]</span>
+                <span class="up-sub">The finished tee</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="stitch-divider"></div></div>
+
+  <!-- ================= SOURCE BANK ================= -->
+  <section id="source-bank">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Where this guide came from</span>
+        <h2>My source bank</h2>
+        <p class="lede">Seven sources across five different formats got me from zero to a finished hem. Here's what each one actually gave me, in the order I found them.</p>
+      </div>
+
+      <div class="bank-grid">
+        <div class="bank-card">
+          <div class="bank-top">
+            <div>
+              <h4>DIY Quick Way to Shorten a T-Shirt Without a Sewing Machine</h4>
+              <div class="creator">Made By April · YouTube, Oct 2022</div>
+            </div>
+            <span class="genre-tag">video</span>
+          </div>
+          <p>This is the video that convinced me a hand-sewn hem was possible without a machine at all. I used it as an overall model for the process before I dug into the specific techniques below.</p>
+          <a class="bank-link" href="https://www.youtube.com/watch?v=6F2EdvUL8Qo" target="_blank" rel="noopener">Watch it →</a>
+        </div>
+
+        <div class="bank-card">
+          <div class="bank-top">
+            <div>
+              <h4>Hand Sewing Tips</h4>
+              <div class="creator">Ann Wood Handmade · Blog</div>
+            </div>
+            <span class="genre-tag">blog</span>
+          </div>
+          <p>This is where I actually learned to control the fabric and needle, instead of letting the t-shirt material stretch and pucker while I worked.</p>
+          <a class="bank-link" href="https://www.annwoodhandmade.com/hand-sewing-tips/" target="_blank" rel="noopener">Read it →</a>
+        </div>
+
+        <div class="bank-card">
+          <div class="bank-top">
+            <div>
+              <h4>Learn to Hand Sew: Hem Stitch</h4>
+              <div class="creator">Burnley and Trowbridge Co. · YouTube, May 2022</div>
+            </div>
+            <span class="genre-tag">video</span>
+          </div>
+          <p>My go-to for the hem stitch itself. Watching someone catch the fabric edge frame by frame made a lot more sense to me than any written description could.</p>
+          <a class="bank-link" href="https://www.youtube.com/watch?v=TsxJz2J0-Vk" target="_blank" rel="noopener">Watch it →</a>
+        </div>
+
+        <div class="bank-card">
+          <div class="bank-top">
+            <div>
+              <h4>Quick Hemming Demo</h4>
+              <div class="creator">@shhan_j · TikTok</div>
+            </div>
+            <span class="genre-tag">short video</span>
+          </div>
+          <p>A fast, modern visual reference. Most sewing content out there skews a lot older than the audience I'm writing this guide for, so this one felt worth including on its own.</p>
+          <a class="bank-link" href="https://www.tiktok.com/@shhan_j/video/7337436240637201695" target="_blank" rel="noopener">Watch it →</a>
+        </div>
+
+        <div class="bank-card">
+          <div class="bank-top">
+            <div>
+              <h4>Hand Sewing: Getting Started</h4>
+              <div class="creator">r/HandSew · Reddit</div>
+            </div>
+            <span class="genre-tag">forum</span>
+          </div>
+          <p>The thread where I found out my Monday disaster (the tangling) was a universal beginner problem, not a sign I was bad at this. It's also where I found the actual fix.</p>
+          <a class="bank-link" href="https://www.reddit.com/r/HandSew/comments/fqfixy/hand_sewing_getting_started/" target="_blank" rel="noopener">Read it →</a>
+        </div>
+
+        <div class="bank-card">
+          <div class="bank-top">
+            <div>
+              <h4>How to Hand Sew a Hem: 14 Steps (with Pictures)</h4>
+              <div class="creator">wikiHow</div>
+            </div>
+            <span class="genre-tag model">genre model</span>
+          </div>
+          <p>One of my two genre models for this project. I copied its numbered-step structure and its habit of explaining why a technique works instead of only listing how to do it.</p>
+          <a class="bank-link" href="https://www.wikihow.com/wikiHowTo?search=hand+sew+a+hem" target="_blank" rel="noopener">Read it →</a>
+        </div>
+
+        <div class="bank-card">
+          <div class="bank-top">
+            <div>
+              <h4>Basic Hand Sewing</h4>
+              <div class="creator">Yesterday's Thimble</div>
+            </div>
+            <span class="genre-tag model">genre model</span>
+          </div>
+          <p>My second genre model. This is also where I learned to tie a knot that actually survives a washing machine, and why ironing every fold matters as much as sewing it.</p>
+          <a class="bank-link" href="http://yesterdaysthimble.com/tutorials/basic-hand-sewing/" target="_blank" rel="noopener">Read it →</a>
+        </div>
+      </div>
+
+      <p class="bank-note">The two genre models above are the reason this site looks like a numbered how-to guide instead of, say, a video or a podcast. I built the whole format by copying what already worked for this exact topic.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="stitch-divider"></div></div>
+
+  <!-- ================= REFLECTION (Part 2 pasted text) ================= -->
+  <section id="reflection">
+    <div class="wrap">
+      <details class="reflection">
+        <summary>Behind the project: Discussion Board Post #8</summary>
+        <div class="reflection-body">
+          <h4>Part 1: Rhetorical Situation of my KnowItNow</h4>
+          <p><span class="label">Author/Role:</span> A high schooler/student who successfully learned to hand-sew a garment adjustment within a strict one-week timeline.</p>
+          <p><span class="label">Target Audience:</span> High school students and thrifters who love vintage or oversized clothing but don't own a sewing machine or have a big budget for professional tailoring.</p>
+          <p><span class="label">Genre Form:</span> An illustrated step-by-step instructional website (imitating the structural conventions of wikiHow and Yesterday's Thimble).</p>
+          <p><span class="label">Purpose:</span> To clearly teach a beginner how to confidently shorten a t-shirt by hand while explicitly demonstrating how outside research solved real trial-and-error mistakes during the crafting process.</p>
+
+          <h4>Part 2: Significant Composition Choices</h4>
+          <p><span class="label">Genre Mixing via Personal Transparency (Ethos/Pathos):</span> Typical wikiHow articles are completely anonymous and objective. However, to meet the criteria of the project, I actively mixed genres by introducing a personal "learning journey" section at the top and including my own "trial-and-error" tips inside the steps. Sharing my initial failure with tangled threads builds vulnerability (pathos) and proves to my high school peers that I actually practiced the skill (ethos).</p>
+          <p><span class="label">Strategic Multi-Genre Source Integration:</span> Instead of just giving instructions, I explicitly synthesized my outside sources right inside the steps where a beginner would need them most. For example, I paired the measuring step with a citation to wikiHow's structural layout and connected the stitching step directly to the visual mechanics found in Burnley and Trowbridge. This directly targets my audience's "zone of proximal development," providing them with text instructions alongside links to video/forum support if they get stuck.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="wrap">
+      <span class="eyebrow" style="color:var(--mustard);">Credit where it's due</span>
+      <h2>None of this was figured out alone</h2>
+      <p class="lede">Every video, blog, and forum post in the <a href="#source-bank" style="color:var(--mustard);">source bank above</a> belongs to its original creator. I'm linking to them because they're what actually taught me, not to take credit for their work.</p>
+      <div class="footer-bottom">
+        <span>Cut &amp; Stitch: a one-week hand-hemming project</span>
+        <span>Made for thrifters, by a thrifter 🧵</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  document.querySelectorAll('.upload-box input[type=file]').forEach(function(input){
+    input.addEventListener('change', function(e){
+      const file = e.target.files && e.target.files[0];
+      if(!file) return;
+      const box = input.closest('.upload-box');
+      const url = URL.createObjectURL(file);
+      box.style.backgroundImage = 'url(' + url + ')';
+      box.classList.add('has-image');
+    });
+  });
+</script>
+
+</body>
+</html>
